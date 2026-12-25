@@ -143,7 +143,9 @@ export default function Home() {
   const seasonYears = [...new Set(season.months.map((m) => m.getFullYear()))];
   const title =
     effectiveView === 'day'
-      ? longDay(cursor)
+      ? narrow
+        ? cursor.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+        : longDay(cursor)
       : effectiveView === 'week'
         ? weekTitle(monday)
         : effectiveView === 'season'
@@ -382,7 +384,7 @@ export default function Home() {
             </button>
           )}
 
-          <div className="relative h-8 min-w-0 flex-1 overflow-hidden sm:flex-none sm:basis-[300px]">
+          <div className="relative h-8 min-w-0 flex-1 overflow-hidden">
             <AnimatePresence mode="popLayout" initial={false} custom={dirRef.current}>
               <motion.h1
                 key={title}
@@ -397,7 +399,7 @@ export default function Home() {
             </AnimatePresence>
           </div>
 
-          <div className="hidden items-center gap-1 sm:flex">
+          <div className="hidden shrink-0 items-center gap-1 min-[1440px]:flex">
             <button onClick={() => go(new Date())} className="h-8 rounded-lg border border-border px-3 text-[13px] font-medium transition hover:bg-subtle active:scale-[0.98]">
               Today
             </button>
@@ -409,8 +411,8 @@ export default function Home() {
             </button>
           </div>
 
-          <div className="ml-auto flex items-center gap-2">
-            <div className="hidden sm:block">
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="hidden min-[1440px]:block">
               <Segmented<ViewKind> id="view" ariaLabel="View" value={view} onChange={setView} options={VIEWS} />
             </div>
 
@@ -451,8 +453,8 @@ export default function Home() {
           </div>
         </header>
 
-        {/* Phone: date navigation and view switch get their own row so the title has room */}
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border bg-surface px-3 py-2 sm:hidden">
+        {/* Below 1440 px, date navigation and view switch get their own row, so that nothing falls off the right edge */}
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-border bg-surface px-3 py-2 min-[1440px]:hidden">
           <div className="flex items-center gap-1">
             <button onClick={() => step(-1)} aria-label="Previous" className="grid size-8 place-items-center rounded-lg text-muted transition hover:bg-subtle hover:text-fg active:scale-95">
               <ChevronLeft className="size-[18px]" />
